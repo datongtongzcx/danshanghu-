@@ -3,7 +3,7 @@ module.exports = {
 	CLOUD_ID: 'cloud1-3go08kosfd9d453c', // 原云环境ID，PHP 版不再使用，保留兼容
 
 	// PHP 后端域名（不带结尾 /，需HTTPS、已备案，并与 .env 的 APP_URL 一致）
-	API_BASE: 'http://192.168.100.56',
+	API_BASE: 'https://star.zsgylsupreme-group.cn',
 
 	// #### 版本信息 
 	VER: 'build 2023.10.01',

@@ -2,15 +2,17 @@
  * 前端统一配置
  *
  * API 基地址策略：
- * - 前后端同域部署（当前情况）：VITE_API_BASE 留空，请求使用相对路径 /xxx，天然无跨域
- * - 后端独立域名：在 .env.production 中填写完整地址，如 https://api.example.com（结尾不要加 /）
+ * - 生产构建默认使用正式域名 https://star.zsgylsupreme-group.cn
+ * - 也可用 VITE_API_BASE 覆盖（结尾不要加 /）
+ * - 开发环境留空 = 同源，便于本地调试
  *
  * 本地调试覆盖：登录页"接口地址"输入框保存到 localStorage，仅用于开发调试。
- * 使用独立 key，避免旧版本残留的内网地址（如 http://192.168.100.56）继续生效。
+ * 生产构建会优先使用内置地址，忽略 localStorage 里的旧内网地址。
  */
 
-// 构建时注入；未配置时为空字符串 = 同源
-const envBase = (import.meta.env.VITE_API_BASE || '').replace(/\/+$/, '');
+// 生产默认地址；VITE_API_BASE 可覆盖
+const DEFAULT_PROD_BASE = 'https://star.zsgylsupreme-group.cn';
+const envBase = (import.meta.env.VITE_API_BASE || (import.meta.env.PROD ? DEFAULT_PROD_BASE : '')).replace(/\/+$/, '');
 
 // 新版 key（旧 key: takephoto_h5_api_base 已废弃）
 const BASE_KEY = 'takephoto_api_base_v2';
