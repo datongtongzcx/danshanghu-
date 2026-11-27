@@ -2,6 +2,7 @@
 
 namespace app\controller\admin;
 
+use app\service\SetupService;
 use app\service\WechatService;
 use think\facade\Db;
 
@@ -15,6 +16,11 @@ class Setup extends Base
         $data = [];
         foreach ($rows as $row) {
             $data[$row['key']] = $row['value'];
+        }
+        foreach (SetupService::contentDefaults() as $key => $nodes) {
+            if (!isset($data[$key]) || $data[$key] === '') {
+                $data[$key] = json_encode($nodes, JSON_UNESCAPED_UNICODE);
+            }
         }
         return $this->ok($data);
     }

@@ -68,6 +68,14 @@ Page({
 		this.setData({ manualMode: true });
 	},
 
+	goAgreement: function () {
+		wx.navigateTo({ url: '/projects/takephoto/pages/about/index/about_index?key=SETUP_YS' });
+	},
+
+	goPrivacy: function () {
+		wx.navigateTo({ url: '/projects/takephoto/pages/about/index/about_index?key=SETUP_PRIVACY' });
+	},
+
 	bindInput: function (e) {
 		this.setData({ phone: e.detail.value });
 	},

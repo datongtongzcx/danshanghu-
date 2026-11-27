@@ -10,6 +10,7 @@
       <button class="btn-block" style="margin-top:14px" :disabled="loading" @click="doLogin">
         {{ loading ? '登录中...' : '登录 / 注册' }}
       </button>
+      <div class="agreement-links">登录即代表同意<router-link to="/agreement">《用户使用协议》</router-link>和<router-link to="/privacy">《隐私政策》</router-link></div>
     </div>
 
     <div class="card">
@@ -70,4 +71,6 @@ export default {
 .login-page { padding-top: 70px; }
 .brand { text-align: center; font-size: 34px; font-weight: 800; color: var(--primary); }
 .subtitle { text-align: center; color: var(--muted); margin: 6px 0 30px; }
+.agreement-links { margin-top: 12px; text-align: center; font-size: 12px; color: var(--muted); }
+.agreement-links a { color: var(--primary); text-decoration: none; }
 </style>

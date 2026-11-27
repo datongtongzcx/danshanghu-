@@ -21,6 +21,8 @@
         <div class="row" style="padding:10px 0;border-bottom:1px solid #f0f0f0" @click="$router.push('/home')">📷 去发帖采集 <span class="grow"></span>›</div>
         <div class="row" style="padding:10px 0;border-bottom:1px solid #f0f0f0" @click="$router.push('/map')">🗺️ 已拍地图 <span class="grow"></span>›</div>
         <div class="row" style="padding:10px 0;border-bottom:1px solid #f0f0f0" @click="$router.push('/shop-records')">📋 提交记录 <span class="grow"></span>›</div>
+        <div class="row" style="padding:10px 0;border-bottom:1px solid #f0f0f0" @click="$router.push('/agreement')">📄 用户使用协议 <span class="grow"></span>›</div>
+        <div class="row" style="padding:10px 0;border-bottom:1px solid #f0f0f0" @click="$router.push('/privacy')">🔒 隐私政策 <span class="grow"></span>›</div>
         <div class="row" style="padding:10px 0" @click="$router.push('/pay')">💰 收款信息 <span class="grow"></span>›</div>
       </div>
 

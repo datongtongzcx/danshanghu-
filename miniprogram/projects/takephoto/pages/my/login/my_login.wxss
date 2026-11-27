@@ -120,3 +120,7 @@
 	font-size: 22rpx;
 	color: #bbb;
 }
+
+.agreement .line {
+	color: #e8641e;
+}

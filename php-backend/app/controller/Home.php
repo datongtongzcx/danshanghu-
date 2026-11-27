@@ -4,6 +4,7 @@ namespace app\controller;
 
 use app\model\News as NewsModel;
 use app\model\Activity as ActivityModel;
+use app\service\SetupService;
 use think\facade\Db;
 
 /**
@@ -61,7 +62,8 @@ class Home extends Base
 
         $value = Db::name('setup')->where('key', $key)->value('value');
         if ($value === null || $value === '') {
-            return $this->ok([]);
+            $default = SetupService::content($key);
+            return $this->ok($default ?: []);
         }
 
         $decoded = json_decode($value, true);
