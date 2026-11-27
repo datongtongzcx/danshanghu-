@@ -1,0 +1,62 @@
+<view class="page" wx:if="{{isLoad}}">
+
+  <!-- 收款方式 -->
+  <view class="card">
+    <view class="card-title">收款方式</view>
+    <radio-group class="radio-group" bindchange="onPayTypeChange">
+      <label class="radio-item">
+        <radio value="1" checked="{{payType == 1}}" color="#FF7A00" /> 微信
+      </label>
+      <label class="radio-item">
+        <radio value="2" checked="{{payType == 2}}" color="#FF7A00" /> 支付宝
+      </label>
+    </radio-group>
+  </view>
+
+  <!-- 收款账号 -->
+  <view class="card">
+    <view class="card-title">收款账号</view>
+    <input class="input"
+      placeholder="{{payType == 1 ? '请输入微信号' : '请输入支付宝账号'}}"
+      value="{{account}}"
+      bindinput="onAccountInput" />
+  </view>
+
+  <!-- 收款人姓名 -->
+  <view class="card">
+    <view class="card-title">收款人姓名</view>
+    <input class="input"
+      placeholder="需与支付宝/微信实名一致"
+      value="{{name}}"
+      bindinput="onNameInput" />
+    <view class="tip">财务将按此账号人工线下打款，请确保与实名认证信息一致</view>
+  </view>
+
+  <!-- 收款二维码 -->
+  <view class="card">
+    <view class="card-title">收款二维码</view>
+    <view class="qr-row">
+      <view class="qr-upload" wx:if="{{!qrcode}}" hover-class="qr-upload-hover" bindtap="onChooseQrcode">
+        <view class="qr-plus">+</view>
+        <view class="qr-plus-txt">{{uploading ? '上传中...' : '上传二维码'}}</view>
+      </view>
+      <view class="qr-preview" wx:else>
+        <image class="qr-img" src="{{qrcode}}" mode="aspectFit" bindtap="onPreviewQrcode" />
+        <view class="qr-del" catchtap="onDeleteQrcode">×</view>
+      </view>
+      <view class="qr-ops">
+        <view class="qr-state">{{qrcode ? '已上传' : '未上传'}}</view>
+        <view class="qr-btn" wx:if="{{qrcode}}" bindtap="onChooseQrcode">重新上传</view>
+        <view class="qr-hint">支持 jpg / png，5MB 以内</view>
+      </view>
+    </view>
+    <view class="tip">请上传与所选收款方式一致的收款码，财务将扫码人工打款</view>
+  </view>
+
+  <view class="safe-bottom"></view>
+</view>
+
+<!-- 底部保存按钮 -->
+<view class="submit-bar">
+  <button class="submit-btn" bindtap="saveTap">保存</button>
+</view>

@@ -1,0 +1,58 @@
+<block wx:if="{{isAdmin}}">
+	<cmpt-comm-list source='admin' type="admin-withdraw-list" search="{{search}}" _menus="{{sortMenus}}" route="admin/withdraw_list" sortMenusDefaultIndex="0" topBottom="50" placeholder="搜索" bind:list="bindCommListCmpt">
+
+		<view slot="searchEnd"></view>
+
+		<view class="admin-comm-list">
+			<view wx:if="{{dataList && dataList.total}}" class="load text-grey">共有{{dataList.total}}条符合条件记录</view>
+
+			<view class="item" wx:for="{{dataList.list}}" wx:key="key">
+				<view class="no">{{index+1}}</view>
+				<view class="header">
+					<view class="left text-cut">{{item.user_name || ('用户'+item.user_id)}}</view>
+					<view class="right">
+						<text wx:if="{{item.status==0}}" class="text-orange">「待打款」</text>
+						<text wx:elif="{{item.status==1}}" class="text-green">「已打款」</text>
+					</view>
+				</view>
+
+				<view class="info">
+					<view class="info-item">
+						<view class="title">收款方式</view>
+						<view class="mao">：</view>
+						<view class="content">{{item.pay_type==1 ? '微信' : (item.pay_type==2 ? '支付宝' : '未设置')}}</view>
+					</view>
+					<view class="info-item">
+						<view class="title">收款账号</view>
+						<view class="mao">：</view>
+						<view class="content">{{item.pay_account}}</view>
+					</view>
+					<view class="info-item">
+						<view class="title">收款人</view>
+						<view class="mao">：</view>
+						<view class="content">{{item.pay_name}}</view>
+					</view>
+					<view class="info-item">
+						<view class="title">打款金额</view>
+						<view class="mao">：</view>
+						<view class="content text-red">{{item.amount}} 元</view>
+					</view>
+					<view class="info-item">
+						<view class="title">提交时间</view>
+						<view class="mao">：</view>
+						<view class="content">{{item.add_time_desc}}</view>
+					</view>
+				</view>
+
+				<view class="oprt" wx:if="{{item.status==0}}">
+					<view bindtap="bindPaidTap" data-id="{{item.id}}" class="btn margin-right-s">标记打款</view>
+				</view>
+			</view>
+
+		</view>
+
+		<import src="../../../../../../tpls/public/list_load_tpl.wxml" />
+		<template is="listLoadTpl" data="{{dataList,skin:'text-grey'}}" />
+
+	</cmpt-comm-list>
+</block>

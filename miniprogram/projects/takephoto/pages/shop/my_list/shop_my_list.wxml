@@ -1,0 +1,32 @@
+<view class="page records-page">
+
+	<view class="top-nav">
+		<view class="nav-link" hover-class="nav-link-hover" bindtap="goBack">返回拍店</view>
+		<view class="nav-link" hover-class="nav-link-hover" bindtap="goMy">个人中心</view>
+	</view>
+
+	<view class="filter-bar">
+		<view wx:for="{{statusMenus}}" wx:key="value" class="filter-item {{status == item.value ? 'active' : ''}}" data-value="{{item.value}}" bindtap="bindStatusTap">{{item.label}}</view>
+	</view>
+
+	<view class="record-list">
+		<view class="record card-project shadow-project" wx:for="{{list}}" wx:key="id">
+			<view class="record-head">
+				<view class="shop-name">{{item.shop_name || '实地采集'}}</view>
+				<view class="status status-{{item.status}}">{{item.video_status_text}}</view>
+			</view>
+
+			<view class="info-row"><text class="label">提交时间</text><text class="value">{{item.add_time_text || '-'}}</text></view>
+			<view class="info-row"><text class="label">联系电话</text><text class="value">{{item.phone || '-'}}</text></view>
+			<view class="info-row" wx:if="{{item.status == 1}}"><text class="label">获得积分</text><text class="value text-orange">+{{item.score}}</text></view>
+			<view class="info-row" wx:if="{{item.status == 2 && item.reject_reason}}"><text class="label">驳回原因</text><text class="value text-red">{{item.reject_reason}}</text></view>
+
+			<view class="record-tip">仅展示提交信息与审核状态，不展示视频</view>
+		</view>
+
+		<view class="empty" wx:if="{{!loading && list.length == 0}}">暂无提交记录</view>
+		<view class="loading" wx:if="{{loading}}">加载中...</view>
+		<view class="no-more" wx:if="{{!loading && noMore && list.length > 0}}">没有更多了</view>
+	</view>
+
+</view>

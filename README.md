@@ -1,71 +1,80 @@
-<p align="center">
-<img src="https://shopxoserver.oss-cn-beijing.aliyuncs.com/demo/system/logo.jpg" width="360" />
-</p>
+## 功能介绍 
 
-<h3 align="center">ShopXO企业级免费开源电商系统 - uniapp手机端</h3>
+![输入图片说明](demo/%E4%BA%8C%E7%BB%B4%E7%A0%81.png)
 
-<div align="center">
+ 不文明现象随手拍小程序：在城市的快速发展进程中，不文明现象时有发生，为了有效解决这一问题，提升城市文明程度， 市民若发现不文明行为，如乱扔垃圾、随地吐痰、破坏公共设施、违规停车等，只需点击“上报不文明现象”按钮，即可将这些不文明行为记录下来，并附上简短的文字描述，如事件发生的具体地点、时间以及对周围环境或他人造成的影响等。市民可以在小程序的“我的上报记录”页面中随时查看自己的上报; 为了进一步调动市民参与的积极性，小程序设置了积分激励机制。每当市民成功上报一条不文明现象并被后台审核通过后，即可获得相应的积分奖励。 同时提供积分商城模块，可以让市民使用通过参与任务所获得的积分来兑换各种奖励或福利。
 
-```shell
-如果对您有帮助，您可以点右上角 “Star” 收藏一下 ，获取第一时间更新，谢谢！
-```
+![输入图片说明](demo/%E6%96%87%E6%98%8E%E9%9A%8F%E6%89%8B%E6%8B%8D%20(2).jpg)
 
-</div>
+##【用户端】
+- 项目浏览： 市民可以浏览各种文明监督项目，了解项目的具体内容、时间和地点等信息。
+- 在线报名： 提供在线报名功能，市民可以方便地选择感兴趣的项目并提交随手拍记录。
+- 个人信息管理： 市民可以管理个人信息，包括联系方式、技能和经验等。
+- 市民上报记录： 记录上报记录，包括参与的项目、获取积分等。  
+- 积分获取和排行榜：每次活动可以获得一定数量的积分，后台也可以手工给与特别贡献者额外积分奖励。并按积分进行排行张榜公布。
+- 积分商城： 提供各种商品或服务供市民兑换，可以包括礼品、优惠券、服务证书、特殊活动的参与资格等。 
 
-------------------------------------------------------------------------
-
-#### 项目介绍
-* 后端支持依托于ShopXO免费开源电商系统开发的uniapp端主题源码
-* 支持可视化DIY拖拽装修，内置几十种标准组件，商品、文章、图片魔方、热区、视频、轮播、自定义等等...
-* 默认内置8中搭配主色(可自行扩展更多配色、自由快捷切换)，商店提供海量适配各行业的DIY模板
-* 已支持小程序（微信、QQ、百度、支付宝、头条&抖音、快手）+ H5 + APP
-
-#### 使用教程
-`程序打包操作需要有一定的编程技术基础、如需帮助请到git平台提issues寻求帮助`
-* 打包教程 [http://uniapp.shopxo.net/](http://uniapp.shopxo.net/)
-
-1. 先安装ShopXO免费开源系统 [http://install.shopxo.net/](http://install.shopxo.net/)
-2. 将该源码导入HBuilderX开发工具、顶部工具栏 `运行->运行到小程序模拟器->(根据支持平台自行选择、如 微信开发者工具)`
-3. App.vue中修改 request_url 和 static_url 地址为自己的商城地址即可使用
-4. 主题默认为红色(red)，如更改主题 App.vue文件中修改 default_theme 默认主题标识，也可以到商店搜索【默认主题样式】远程控制主题配色
-5. 发布、HBuilderX开发工具、顶部工具栏 `发行->(根据支持平台自行选择、如 微信开发者工具)`
-
-#### 官方QQ群、答案`shopxo.net`
-* 官方uniapp群：679303149
-
-#### 体验码
-![二维码.jpg](https://shopxoserver.oss-cn-beijing.aliyuncs.com/demo/system/demo-qrcode.jpg)
+##【管理端】
+- 项目发布：发布新的文明监督项目，包括项目介绍、时间、地点，随手拍上报获取积分数等信息。
+- 上报管理： 管理方方便地查看上报记录，确保不文明现象的匹配和合格。并可以导出每次上报的Excel名单。
+- 积分商城管理：可以录入可供兑换的商品信息，并设置所需积分数。
+- 积分兑换订单：可以检索和查看用户兑换记录，并设定是否领取的状态；也可以取消某订单。
+- 用户管理：查看和检索用户资料，积分明细，并手工给与特别贡献者额外积分奖励；也可以导出用户资料为Excel。
 
 
-#### 当前项目源代码平台
-* Gitee：[https://gitee.com/zongzhige/shopxo-uniapp](https://gitee.com/zongzhige/shopxo-uniapp)
-* GitHub：[https://github.com/gongfuxiang/shopxo-uniapp](https://github.com/gongfuxiang/shopxo-uniapp)
-* GitCode：[https://gitcode.com/zongzhige/shopxo-uniapp](https://gitcode.com/zongzhige/shopxo-uniapp)
-* uni-app：[https://ext.dcloud.net.cn/plugin?id=6380](https://ext.dcloud.net.cn/plugin?id=6380)
+## 技术运用
+- 本项目使用微信小程序平台进行开发。
+- 使用腾讯专门的小程序云开发技术，云资源包含云函数，数据库，带宽，存储空间，定时器等，资源配额价格低廉，无需域名和服务器即可搭建。
+- 小程序本身的即用即走，适合小工具的使用场景，也适合快速开发迭代。
+- 云开发技术采用腾讯内部链路，没有被黑客攻击的风险，不会 DDOS攻击，节省防火墙费用，安全性高且免维护。
+- 资源承载力可根据业务发展需要随时弹性扩展。  
 
-#### ShopXO后端源代码平台
-* Gitee：[https://gitee.com/zongzhige/shopxo](https://gitee.com/zongzhige/shopxo)
-* GitHub：[https://github.com/gongfuxiang/shopxo](https://github.com/gongfuxiang/shopxo)
-* GitCode：[https://gitcode.com/zongzhige/shopxo](https://gitcode.com/zongzhige/shopxo)
 
-#### DIY装修源代码平台
-* Gitee：[https://gitee.com/zongzhige/shopxo-diy](https://gitee.com/zongzhige/shopxo-diy)
-* GitHub：[https://github.com/gongfuxiang/shopxo-diy](https://github.com/gongfuxiang/shopxo-diy)
-* GitCode：[https://gitcode.com/zongzhige/shopxo-diy](https://gitcode.com/zongzhige/shopxo-diy)
+ 
 
-#### Form表单源代码平台
-* Gitee：[https://gitee.com/zongzhige/shopxo-form](https://gitee.com/zongzhige/shopxo-form)
-* GitHub：[https://github.com/gongfuxiang/shopxo-form](https://github.com/gongfuxiang/shopxo-form)
-* GitCode：[https://gitcode.com/zongzhige/shopxo-form](https://gitcode.com/zongzhige/shopxo-form)
+## 演示 
+ ![输入图片说明](demo/%E4%BA%8C%E7%BB%B4%E7%A0%81.png)
 
-#### API接口文档
-* [https://doc.shopxo.net/article/2.html](https://doc.shopxo.net/article/2.html)
+## 安装
 
-#### 小程序支持多种配色
-![多种配色](https://shopxoserver.oss-cn-beijing.aliyuncs.com/demo/app/color.png "配色.jpg")
+- 安装手册见源码包里的word文档 
 
-#### 小程序效果图片
-![小程序页面](https://shopxoserver.oss-cn-beijing.aliyuncs.com/demo/app/page.png "小程序页面.jpg")
 
-#### 小程序DIY装修
-![DIY图片](https://shopxoserver.oss-cn-beijing.aliyuncs.com/demo/diy/diy.jpg "DIY图片")
+
+
+
+## 截图
+
+![输入图片说明](demo/1.png)
+
+![输入图片说明](demo/2.png)
+
+ ![输入图片说明](demo/3.png)
+![输入图片说明](demo/4.png)
+![输入图片说明](demo/5.png)
+
+![输入图片说明](demo/6.png)
+![输入图片说明](demo/7.png)
+![输入图片说明](demo/8.png)
+ ![输入图片说明](demo/9.png)
+
+![输入图片说明](demo/10.png)
+## 后台管理系统截图 
+- 后台超级管理员默认账号:admin，密码123456，请登录后台后及时修改密码和创建普通管理员。
+
+
+
+![输入图片说明](demo/80.png)
+
+![输入图片说明](demo/81.png)
+![输入图片说明](demo/82.png)
+
+![输入图片说明](demo/83.png)
+![输入图片说明](demo/84.png)
+![输入图片说明](demo/85.png)
+![输入图片说明](demo/86.png)
+![输入图片说明](demo/87.png)
+![输入图片说明](demo/88.png)
+
+![输入图片说明](demo/89.png)
+

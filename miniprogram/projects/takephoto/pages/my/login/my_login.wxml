@@ -1,0 +1,26 @@
+<view class="page">
+
+	<view class="logo-area">
+		<view class="logo">拍</view>
+		<view class="app-name">拍店宝</view>
+		<view class="slogan">实地拍店 · 审核通过领奖励</view>
+	</view>
+
+	<view class="form-area">
+		<!-- 手机号一键登录（真机 + 正式 APPID；开发者工具下隐藏） -->
+		<button wx:if="{{!isDevtools}}" class="login-btn" open-type="getPhoneNumber" bindgetphonenumber="onGetPhone" loading="{{logging}}">手机号一键登录</button>
+
+		<!-- 开发者工具 / 测试号手动登录 -->
+		<block wx:if="{{manualMode}}">
+			<view class="divider"><text>开发者工具登录</text></view>
+			<view class="input-row">
+				<input class="input" type="number" maxlength="11" placeholder="请输入手机号" value="{{phone}}" bindinput="bindInput" />
+				<button class="login-btn small" bindtap="onManualLogin" loading="{{logging}}">登录</button>
+			</view>
+			<view class="tip">测试 APPID 无法获取微信手机号，请直接输入手机号登录</view>
+		</block>
+		<view wx:else class="manual-entry" bindtap="showManual">开发者工具手动登录</view>
+	</view>
+
+	<view class="agreement">登录即代表同意《用户使用协议》</view>
+</view>

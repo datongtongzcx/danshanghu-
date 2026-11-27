@@ -1,0 +1,137 @@
+name: Deploy
+
+# 部署方式：GitHub Actions -> SSH -> rsync 同步到自己的 VPS / 云服务器
+#
+# 需要在仓库 Settings -> Secrets and variables -> Actions 中配置以下 Secrets：
+#   SSH_PRIVATE_KEY       服务器登录私钥（建议使用专用部署密钥，PEM 格式，含首尾行）
+#   REMOTE_HOST           服务器地址（域名或 IP）
+#   REMOTE_USER           登录用户名（如 root / deploy）
+#   REMOTE_PATH           站点根目录绝对路径（如 /www/wwwroot/shopxo）
+#   REMOTE_PORT           可选，SSH 端口，默认 22
+#   SSH_KNOWN_HOSTS       可选，ssh-keyscan 结果，不配置则自动扫描（安全性略低）
+#   POST_DEPLOY_COMMANDS  可选，部署后在站点根目录执行的命令，多行用 ; 分隔
+#                         例如：php think clear; chown -R www-data:www-data runtime
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: '仅演练，不真正写入服务器'
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: 构建并同步到服务器
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: 安装 PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.1'
+          extensions: mbstring, gd, curl, intl, zip, bcmath, pdo_mysql, openssl, json, fileinfo, simplexml
+          coverage: none
+          tools: composer:v2
+
+      - name: 缓存 composer 依赖
+        uses: actions/cache@v4
+        with:
+          path: vendor
+          key: ${{ runner.os }}-php8.1-composer-${{ hashFiles('composer.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-php8.1-composer-
+
+      - name: 安装生产依赖
+        run: composer install --prefer-dist --no-interaction --no-progress --no-dev --optimize-autoloader
+
+      - name: 语法检查
+        run: |
+          set -e
+          while IFS= read -r -d '' file; do
+            php -l "$file" > /dev/null || exit 1
+          done < <(find app extend config public -type f -name '*.php' -print0)
+          echo "PHP 语法检查通过"
+
+      - name: 配置 SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          REMOTE_HOST: ${{ secrets.REMOTE_HOST }}
+          REMOTE_USER: ${{ secrets.REMOTE_USER }}
+          REMOTE_PORT: ${{ secrets.REMOTE_PORT || '22' }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          set -e
+          mkdir -p ~/.ssh
+          echo "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          if [ -n "$SSH_KNOWN_HOSTS" ]; then
+            echo "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          else
+            ssh-keyscan -p "$REMOTE_PORT" -H "$REMOTE_HOST" >> ~/.ssh/known_hosts
+          fi
+          chmod 644 ~/.ssh/known_hosts
+          ssh -i ~/.ssh/deploy_key -p "$REMOTE_PORT" -o StrictHostKeyChecking=yes \
+            "$REMOTE_USER@$REMOTE_HOST" 'echo "SSH 连接成功"'
+
+      - name: rsync 同步代码
+        id: sync
+        env:
+          REMOTE_HOST: ${{ secrets.REMOTE_HOST }}
+          REMOTE_USER: ${{ secrets.REMOTE_USER }}
+          REMOTE_PATH: ${{ secrets.REMOTE_PATH }}
+          REMOTE_PORT: ${{ secrets.REMOTE_PORT || '22' }}
+          DRY_RUN: ${{ github.event.inputs.dry_run == 'true' && '--dry-run' || '' }}
+        run: |
+          set -e
+          ssh -i ~/.ssh/deploy_key -p "$REMOTE_PORT" \
+            "$REMOTE_USER@$REMOTE_HOST" "mkdir -p '$REMOTE_PATH'"
+
+          rsync -az --delete $DRY_RUN \
+            -e "ssh -i ~/.ssh/deploy_key -p $REMOTE_PORT -o StrictHostKeyChecking=yes" \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            --exclude='.env' \
+            --exclude='runtime/' \
+            --exclude='config/database.php' \
+            --exclude='config/install.lock' \
+            --exclude='public/static/upload/' \
+            --exclude='public/static/plugins/' \
+            --exclude='*.log' \
+            ./ "$REMOTE_USER@$REMOTE_HOST:$REMOTE_PATH/"
+
+          echo "同步完成"
+
+      - name: 部署后命令
+        if: ${{ github.event.inputs.dry_run != 'true' }}
+        env:
+          REMOTE_HOST: ${{ secrets.REMOTE_HOST }}
+          REMOTE_USER: ${{ secrets.REMOTE_USER }}
+          REMOTE_PATH: ${{ secrets.REMOTE_PATH }}
+          REMOTE_PORT: ${{ secrets.REMOTE_PORT || '22' }}
+          POST_DEPLOY_COMMANDS: ${{ secrets.POST_DEPLOY_COMMANDS }}
+        run: |
+          set -e
+          ssh -i ~/.ssh/deploy_key -p "$REMOTE_PORT" \
+            "$REMOTE_USER@$REMOTE_HOST" "cd '$REMOTE_PATH' && ${POST_DEPLOY_COMMANDS:-echo '未配置 POST_DEPLOY_COMMANDS，跳过'}"
+
+      - name: 清理密钥
+        if: always()
+        run: rm -f ~/.ssh/deploy_key

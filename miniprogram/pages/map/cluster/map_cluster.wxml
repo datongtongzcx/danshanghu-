@@ -1,0 +1,73 @@
+<!--
+	已拍地图：顶部工具栏 + 区域统计 + 底部全屏地图
+	纵向 flex：顶部固定高度，地图区 flex:1 占满剩余高度
+-->
+<view class="page">
+
+	<!-- ===== 顶部工具栏第一行：省 / 市两级联动 ===== -->
+	<view class="topbar">
+		<!--
+			multiSelector 两列分别对应 省 / 市：
+			- range 为二维数组，由 js 的 buildRange() 生成
+			- bindcolumnchange 滚动「省」列时联动「市」列
+			- bindchange 点「确定」后应用所选区域
+			区域清单严格来自 region_data.js（31 个省级 + 对应地级市，无区县层级）
+		-->
+		<picker
+			class="region"
+			mode="multiSelector"
+			range="{{regionRange}}"
+			value="{{regionIndex}}"
+			bindchange="onRegionChange"
+			bindcolumnchange="onRegionColumnChange"
+		>
+			<view class="region-box">{{regionText}} ▾</view>
+		</picker>
+
+		<!-- 拍店需求按钮 -->
+		<view class="btn btn-req" bindtap="onRequirement">拍店需求</view>
+	</view>
+
+	<!-- ===== 顶部工具栏第二行：位置查询 ===== -->
+	<view class="topbar topbar-second">
+		<input
+			class="search-input"
+			placeholder="可输入省/市或店铺名查询"
+			value="{{searchVal}}"
+			bindinput="onSearchInput"
+		/>
+		<view class="btn" bindtap="onQuery">查询</view>
+	</view>
+
+	<!-- 区域统计 + 提示文字 -->
+	<view class="hint">
+		<text class="hint-region">{{regionText}}</text>
+		<text class="hint-count">已拍 {{shopCount}} 家</text>
+		<text class="hint-tip">地图显示已经拍摄的店铺，请勿重复拍</text>
+	</view>
+
+	<!-- ===== 底部全屏地图 ===== -->
+	<view class="map-area">
+		<!--
+			<map> 原生组件：
+			- id="mapCluster" 与 wx.createMapContext('mapCluster') 对应
+			- longitude/latitude/scale 绑定 data，切换区域即重定位
+			- 聚合标记点通过 MapContext.addMarkers() 注入（见 js），不在此绑定 markers
+			- bindmarkertap：点击单个店铺标记点触发
+		-->
+		<map
+			id="mapCluster"
+			class="map"
+			longitude="{{longitude}}"
+			latitude="{{latitude}}"
+			scale="{{scale}}"
+			show-location="{{true}}"
+			enable-zoom="{{true}}"
+			enable-rotate="{{false}}"
+			bindmarkertap="onMarkerTap"
+		></map>
+
+		<!-- 悬浮“重新定位”按钮 -->
+		<view class="relocate" bindtap="onRelocation">◎ 重新定位</view>
+	</view>
+</view>

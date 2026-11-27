@@ -1,0 +1,49 @@
+<block wx:if="{{isAdmin}}">
+	<cmpt-comm-list source='admin' type="admin-shop-list" search="{{search}}" _menus="{{sortMenus}}" route="admin/shop_list" sortMenusDefaultIndex="0" topBottom="50" placeholder="搜索店铺名/电话" bind:list="bindCommListCmpt">
+
+		<view slot="searchEnd"></view>
+
+		<view class="admin-comm-list">
+			<view wx:if="{{dataList && dataList.total}}" class="load text-grey">共有{{dataList.total}}条符合条件记录</view>
+
+			<view class="item" wx:for="{{dataList.list}}" wx:key="key">
+				<view class="no">{{index+1}}</view>
+				<view class="header">
+					<view class="left text-cut">{{item.shop_name}}</view>
+					<view class="right">
+						<text wx:if="{{item.status==0}}" class="text-orange">「待审核」</text>
+						<text wx:elif="{{item.status==1}}" class="text-green">「已通过」</text>
+						<text wx:elif="{{item.status==2}}" class="text-red">「已驳回」</text>
+					</view>
+				</view>
+
+				<view class="info">
+					<view class="info-item">
+						<view class="title">电话</view>
+						<view class="mao">：</view>
+						<view class="content">{{item.phone}}</view>
+					</view>
+					<view class="info-item">
+						<view class="title">奖励</view>
+						<view class="mao">：</view>
+						<view class="content">{{item.score}} 分</view>
+					</view>
+					<view class="info-item">
+						<view class="title">提交时间</view>
+						<view class="mao">：</view>
+						<view class="content">{{item.add_time_desc}}</view>
+					</view>
+				</view>
+
+				<view class="oprt">
+					<view bindtap="bindAuditTap" data-id="{{item.id}}" class="btn margin-right-s">审核</view>
+				</view>
+			</view>
+
+		</view>
+
+		<import src="../../../../../../tpls/public/list_load_tpl.wxml" />
+		<template is="listLoadTpl" data="{{dataList,skin:'text-grey'}}" />
+
+	</cmpt-comm-list>
+</block>

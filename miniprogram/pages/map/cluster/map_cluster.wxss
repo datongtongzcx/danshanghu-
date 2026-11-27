@@ -1,0 +1,116 @@
+/* 整体纵向 flex 布局，占满全屏 */
+.page {
+	display: flex;
+	flex-direction: column;
+	height: 100vh;
+	background: #f5f5f5;
+}
+
+/* ===== 顶部工具栏 ===== */
+.topbar {
+	display: flex;
+	align-items: center;
+	padding: 16rpx 20rpx 8rpx;
+	background: #E8590C;
+}
+.topbar-second {
+	padding-top: 8rpx;
+	padding-bottom: 16rpx;
+}
+
+/* 省市区三级联动选择器 */
+.region {
+	flex: 1 1 auto;
+	margin-right: 14rpx;
+	min-width: 0;
+}
+.region-box {
+	background: #fff;
+	color: #333;
+	font-size: 26rpx;
+	padding: 0 20rpx;
+	height: 64rpx;
+	line-height: 64rpx;
+	border-radius: 32rpx;
+	white-space: nowrap;
+	overflow: hidden;
+}
+
+/* 搜索输入框 */
+.search-input {
+	flex: 1 1 auto;
+	min-width: 0;
+	margin-right: 14rpx;
+	height: 64rpx;
+	background: #fff;
+	border-radius: 32rpx;
+	padding: 0 24rpx;
+	font-size: 26rpx;
+}
+
+/* 查询 / 拍店需求 按钮 */
+.btn {
+	flex: 0 0 auto;
+	height: 64rpx;
+	line-height: 64rpx;
+	padding: 0 24rpx;
+	background: #fff;
+	color: #E8590C;
+	font-size: 26rpx;
+	font-weight: 600;
+	border-radius: 32rpx;
+	text-align: center;
+}
+.btn-req {
+	background: #FFF3E0;
+}
+
+/* ===== 区域统计 + 提示 ===== */
+.hint {
+	display: flex;
+	align-items: center;
+	background: #FFF3E0;
+	padding: 12rpx 20rpx;
+}
+.hint-region {
+	font-size: 24rpx;
+	color: #E8590C;
+	font-weight: 600;
+	max-width: 420rpx;
+	overflow: hidden;
+	white-space: nowrap;
+}
+.hint-count {
+	font-size: 22rpx;
+	color: #E8590C;
+	margin-left: 16rpx;
+}
+.hint-tip {
+	font-size: 20rpx;
+	color: #a86a3d;
+	margin-left: auto;
+}
+
+/* ===== 底部地图区：占满剩余高度 ===== */
+.map-area {
+	flex: 1;
+	position: relative;
+	overflow: hidden;
+}
+.map {
+	width: 100%;
+	height: 100%;
+}
+
+/* 悬浮“重新定位”按钮 */
+.relocate {
+	position: absolute;
+	top: 24rpx;
+	right: 24rpx;
+	background: #fff;
+	color: #E8590C;
+	font-size: 24rpx;
+	padding: 12rpx 20rpx;
+	border-radius: 32rpx;
+	box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.15);
+}

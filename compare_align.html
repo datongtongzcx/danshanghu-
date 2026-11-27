@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>拍店宝表单页对齐版对比</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #eef1f5;
+    font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    display: flex;
+    gap: 24px;
+    padding: 24px;
+    align-items: flex-start;
+  }
+  .phone {
+    width: 420px;
+    background: #f5f5f5;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0,0,0,.12);
+  }
+  .navbar {
+    height: 48px;
+    background: #E8641E;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .navbar .nav-title { color: #fff; font-size: 16px; font-weight: 600; }
+  .capsule {
+    position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+    display: inline-flex; align-items: center; height: 32px; padding: 0 10px;
+    border: 1px solid rgba(255,255,255,.55); border-radius: 16px;
+    background: rgba(0,0,0,.12); color: #fff; font-size: 13px; line-height: 1;
+  }
+  .capsule .dots { letter-spacing: 1px; }
+  .capsule .sep { width: 1px; height: 14px; background: rgba(255,255,255,.45); margin: 0 8px; }
+  .capsule .minus { font-size: 17px; }
+  .capsule .circle { font-size: 15px; }
+  .tabs {
+    height: 46px; background: #fff; display: flex; align-items: center;
+    justify-content: center; gap: 40px; box-shadow: 0 2px 8px rgba(0,0,0,.05);
+  }
+  .tabs a { color: #E8641E; font-size: 14px; font-weight: 600; text-decoration: none; }
+  .content { padding: 16px 24px; }
+  .card {
+    background: #fff; border-radius: 10px; padding: 20px 24px;
+    margin-bottom: 14px;
+  }
+  .row { display: flex; align-items: center; justify-content: space-between; }
+  .label { font-size: 14px; color: #333; font-weight: 600; }
+  .req { color: #E8641E; margin-right: 4px; font-weight: 600; }
+  .btns { display: flex; align-items: center; gap: 8px; }
+  .mini-btn {
+    height: 32px; line-height: 32px; padding: 0 16px;
+    background: #E8641E; color: #fff; border: none; border-radius: 6px;
+    font-size: 12px; font-weight: 600; white-space: nowrap;
+  }
+  .field-input {
+    width: 100%; height: 44px; line-height: 44px; padding: 0 12px;
+    margin-top: 12px; border: 1px solid #ededed; border-radius: 8px;
+    font-size: 14px; color: #333; background: #fff;
+  }
+  .field-input.placeholder { color: #bbb; }
+  .input-with-btn { display: flex; align-items: center; }
+  .input-with-btn .field-input { flex: 1; min-width: 0; }
+  .input-with-btn .mini-btn { margin-top: 12px; margin-left: 8px; }
+  .hint { margin-top: 12px; color: #999; font-size: 12px; line-height: 1.6; }
+  .grid-title { font-size: 15px; font-weight: 700; color: #333; margin-bottom: 12px; }
+  .photo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .photo-add {
+    height: 130px; background: #fff; border: 1px dashed #d9d9d9; border-radius: 8px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .plus-box {
+    width: 42px; height: 42px; line-height: 38px; text-align: center;
+    font-size: 30px; font-weight: 300; color: #bbb;
+    border: 2px solid #bbb; border-radius: 8px;
+  }
+  .photo-title { margin-top: 10px; font-size: 13px; color: #555; }
+  .photo-sub { margin-top: 4px; font-size: 11px; color: #999; }
+  .submit-bar { padding: 10px 24px 20px; }
+  .submit-btn {
+    width: 100%; height: 46px; line-height: 46px; text-align: center;
+    background: #E8641E; color: #fff; border-radius: 8px;
+    font-size: 16px; font-weight: 600;
+  }
+</style>
+</head>
+<body>
+
+  <!-- 左卡：小程序版 -->
+  <div class="phone">
+    <div class="navbar">
+      <span class="nav-title">拍店宝</span>
+      <span class="capsule"><span class="dots">•••</span><span class="sep"></span><span class="minus">−</span><span class="sep"></span><span class="circle">◉</span></span>
+    </div>
+    <div class="tabs">
+      <a>已拍地图</a><a>收款信息</a><a>个人中心</a>
+    </div>
+    <div class="content">
+      <div class="card">
+        <div class="row">
+          <span class="label"><span class="req">*</span>店铺位置</span>
+          <div class="btns">
+            <button class="mini-btn">实地拍摄</button>
+            <button class="mini-btn">线上获取</button>
+          </div>
+        </div>
+        <div class="field-input placeholder">请输入店铺地址</div>
+        <div class="hint">获取地址后请查看下方拍店审核标准（各类APP公众号及朋友介绍）</div>
+      </div>
+      <div class="card">
+        <div class="row"><span class="label"><span class="req">*</span>店主电话</span></div>
+        <div class="input-with-btn">
+          <div class="field-input placeholder">请输入店主电话</div>
+          <button class="mini-btn">获取电话</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="grid-title">店铺照片（4张）</div>
+        <div class="photo-grid">
+          <div class="photo-add"><div class="plus-box">+</div><div class="photo-title">电话张贴图</div></div>
+          <div class="photo-add"><div class="plus-box">+</div><div class="photo-title">店铺正面照</div><div class="photo-sub">（请注意遮挡电话）</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="submit-bar"><div class="submit-btn">发帖</div></div>
+  </div>
+
+  <!-- 右卡：H5 版 -->
+  <div class="phone">
+    <div class="navbar">
+      <span class="nav-title">拍店宝</span>
+      <span class="capsule"><span class="dots">•••</span><span class="sep"></span><span class="minus">−</span><span class="sep"></span><span class="circle">◉</span></span>
+    </div>
+    <div class="tabs">
+      <a>已拍地图</a><a>收款信息</a><a>个人中心</a>
+    </div>
+    <div class="content">
+      <div class="card">
+        <div class="row">
+          <span class="label"><span class="req">*</span>店铺位置</span>
+          <div class="btns">
+            <button class="mini-btn">获取线索</button>
+            <button class="mini-btn">实地拍摄</button>
+          </div>
+        </div>
+        <div class="field-input placeholder">请输入店铺地址</div>
+        <div class="hint">获取地址后请查看下方拍店审核标准（各类APP公众号及朋友介绍）</div>
+        <div class="hint">H5 浏览器在 HTTP 下可能无法定位，可用 [实地拍摄]</div>
+      </div>
+      <div class="card">
+        <div class="row"><span class="label"><span class="req">*</span>店主电话</span></div>
+        <div class="input-with-btn">
+          <div class="field-input placeholder">请输入店主电话</div>
+          <button class="mini-btn">获取电话</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="grid-title">店铺照片（4张）</div>
+        <div class="photo-grid">
+          <div class="photo-add"><div class="plus-box">+</div><div class="photo-title">电话张贴图</div></div>
+          <div class="photo-add"><div class="plus-box">+</div><div class="photo-title">店铺正面照</div><div class="photo-sub">（请注意遮挡电话）</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="submit-bar"><div class="submit-btn">发帖</div></div>
+  </div>
+
+</body>
+</html>

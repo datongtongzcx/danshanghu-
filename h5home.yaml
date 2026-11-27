@@ -1,0 +1,54 @@
+- generic [ref=e16]:
+  - generic [ref=e17]:
+    - generic [ref=e18]: 拍店宝
+    - generic [ref=e19]:
+      - generic [ref=e20]: •••
+      - generic [ref=e22]: −
+      - generic [ref=e24]: ◉
+  - generic [ref=e25]:
+    - link "已拍地图" [ref=e26] [cursor=pointer]:
+      - /url: "#/map"
+    - link "收款信息" [ref=e27] [cursor=pointer]:
+      - /url: "#/pay"
+    - link "个人中心" [ref=e28] [cursor=pointer]:
+      - /url: "#/my"
+  - generic [ref=e29]:
+    - generic [ref=e30]:
+      - generic [ref=e31]:
+        - generic [ref=e32]: "*店铺位置"
+        - generic [ref=e33]:
+          - button "获取线索" [ref=e34] [cursor=pointer]
+          - button "手动填写" [ref=e35] [cursor=pointer]
+      - textbox "请输入店铺地址" [ref=e36]
+      - generic [ref=e37]:
+        - generic [ref=e38]: 获取地址后请查看下方拍店审核标准（各类APP公众号及朋友介绍）
+        - generic [ref=e39]: H5 浏览器在 HTTP 下可能无法定位，可用 [手动填写]
+    - generic [ref=e40]:
+      - generic [ref=e41]: "*店主电话"
+      - generic [ref=e43]:
+        - textbox "请输入店主电话" [ref=e44]
+        - button "获取电话" [ref=e45] [cursor=pointer]
+    - generic [ref=e46]:
+      - generic [ref=e47]: 店铺照片（4张）
+      - generic [ref=e48]:
+        - generic [ref=e50]:
+          - generic [ref=e51]: +
+          - generic [ref=e52]: 电话张贴图
+        - generic [ref=e54]:
+          - generic [ref=e55]: +
+          - generic [ref=e56]: 店铺正面照
+          - generic [ref=e57]: （请注意遮挡电话）
+        - generic [ref=e59]:
+          - generic [ref=e60]: +
+          - generic [ref=e61]: 店铺侧面照
+          - generic [ref=e62]: （请注意遮挡电话）
+        - generic [ref=e64]:
+          - generic [ref=e65]: +
+          - generic [ref=e66]: 店铺内部照
+          - generic [ref=e67]: （请注意遮挡电话）
+    - generic [ref=e68]:
+      - generic [ref=e69]: 店铺视频（10~60秒）
+      - generic [ref=e70]:
+        - generic [ref=e71]: +
+        - generic [ref=e72]: 上传视频 (10s~60s)
+    - button "发帖" [ref=e73] [cursor=pointer]

@@ -1,0 +1,36 @@
+<view wx:if="{{isLoad && isAdmin}}" class="shop-detail">
+
+	<view class="card">
+		<view class="row"><text class="label">店铺名称</text><text class="value">{{record.shop_name}}</text></view>
+		<view class="row"><text class="label">联系电话</text><text class="value">{{record.phone}}</text></view>
+		<view class="row"><text class="label">定位</text><text class="value">经度 {{record.lng}}　纬度 {{record.lat}}</text></view>
+		<view class="row"><text class="label">偏离基准</text><text class="value">{{record.distance}} 米</text></view>
+		<view class="row"><text class="label">奖励积分</text><text class="value">{{record.score}}</text></view>
+		<view class="row">
+			<text class="label">状态</text>
+			<text class="value">
+				<text wx:if="{{record.status==0}}" class="text-orange">待审核</text>
+				<text wx:elif="{{record.status==1}}" class="text-green">已通过</text>
+				<text wx:elif="{{record.status==2}}" class="text-red">已驳回</text>
+			</text>
+		</view>
+		<view class="row" wx:if="{{record.status==2}}"><text class="label">驳回原因</text><text class="value">{{record.reject_reason}}</text></view>
+		<view class="row"><text class="label">提交用户</text><text class="value" wx:if="{{record.user}}">{{record.user.USER_NAME}}（{{record.user.USER_MOBILE}}）</text></view>
+	</view>
+
+	<view class="card">
+		<view class="card-title">采集媒体</view>
+		<view class="media-grid">
+			<block wx:for="{{record.media}}" wx:key="id">
+				<image wx:if="{{item.type==1}}" class="media" src="{{item.file_path}}" mode="aspectFill" bindtap="preview" data-url="{{item.file_path}}" />
+				<video wx:else class="media" src="{{item.file_path}}" controls></video>
+			</block>
+		</view>
+	</view>
+
+	<view class="btn-row" wx:if="{{record.status==0}}">
+		<button class="btn-pass" bindtap="bindPassTap">通过</button>
+		<button class="btn-reject" bindtap="bindRejectTap">驳回</button>
+	</view>
+
+</view>

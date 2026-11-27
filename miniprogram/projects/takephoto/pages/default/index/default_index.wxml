@@ -1,0 +1,76 @@
+<view class="page">
+
+	<!-- 顶部导航（用 view 而非 text，点击热区更大更可靠） -->
+	<view class="top-nav">
+		<view class="nav-link" hover-class="nav-link-hover" bindtap="goMap">已拍地图</view>
+		<view class="nav-link" hover-class="nav-link-hover" bindtap="goRecords">提交记录</view>
+		<view class="nav-link" hover-class="nav-link-hover" bindtap="goPay">收款信息</view>
+		<view class="nav-link" hover-class="nav-link-hover" bindtap="goMy">个人中心</view>
+	</view>
+
+	<!-- 店铺位置 -->
+	<view class="form-sec">
+		<view class="row">
+			<view class="label"><text class="req">*</text>店铺位置</view>
+			<view class="btns">
+				<button class="mini-btn" bindtap="bindGpsTap">{{location ? '重新获取' : '获取线索'}}</button>
+				<button class="mini-btn" bindtap="bindChooseTap">线上获取</button>
+			</view>
+		</view>
+		<view class="hint-row">
+			<text class="hint-red">获取地址后请查看下方拍店审核标准</text>
+			<text class="hint-gray">（各类APP公众号及朋友介绍）</text>
+		</view>
+		<view class="loc-result" wx:if="{{location}}">
+			<text class="icon-location loc-ico"></text>
+			<view class="loc-body">
+				<view class="loc-addr">{{location.name || location.address}}</view>
+				<view class="loc-coord">经度 {{location.lng}}　纬度 {{location.lat}}</view>
+			</view>
+		</view>
+	</view>
+
+	<!-- 店主电话 -->
+	<view class="form-sec">
+		<view class="row">
+			<view class="label"><text class="req">*</text>店主电话</view>
+			<button class="mini-btn" bindtap="bindGetPhone">获取电话</button>
+		</view>
+		<view class="phone-show" wx:if="{{phone}}">{{phone}}</view>
+	</view>
+
+	<!-- 图片 2x2 -->
+	<view class="grid">
+		<view class="cell" wx:for="{{imgSlots}}" wx:key="key">
+			<block wx:if="{{item.url}}">
+				<image class="cell-img" src="{{item.url}}" mode="aspectFill" bindtap="previewImg" data-key="{{item.key}}" />
+				<view class="cell-del" catchtap="delImg" data-key="{{item.key}}">×</view>
+			</block>
+			<view wx:else class="cell-add" bindtap="uploadImg" data-key="{{item.key}}">
+				<view class="plus">+</view>
+				<view class="cell-txt">{{item.title}}</view>
+				<view class="cell-sub" wx:if="{{item.sub}}">{{item.sub}}</view>
+			</view>
+		</view>
+	</view>
+
+	<!-- 视频 -->
+	<view class="video-sec">
+		<block wx:if="{{video.url}}">
+			<image class="video-cover" src="{{video.cover}}" mode="aspectFill" bindtap="previewVideo" />
+			<view class="cell-del video-del" catchtap="delVideo">×</view>
+			<view class="video-dur">{{video.duration}}s</view>
+		</block>
+		<view wx:else class="cell-add video-add" bindtap="uploadVideo">
+			<view class="plus">+</view>
+			<view class="cell-txt">上传视频 (10s~60s)</view>
+		</view>
+	</view>
+
+	<view class="bottom-space"></view>
+</view>
+
+<!-- 底部发帖 -->
+<view class="submit-bar">
+	<button class="submit-btn" bindtap="bindSubmit" loading="{{submitting}}">发帖</button>
+</view>
